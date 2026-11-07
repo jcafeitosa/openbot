@@ -47,7 +47,8 @@ async function step(
   const entry: Step = { name, passed: false };
   report.steps.push(entry);
   try {
-    entry.detail = (await body()) ?? undefined;
+    const detail = await body();
+    if (detail) entry.detail = detail;
     entry.passed = true;
   } catch (error) {
     entry.error = error instanceof Error ? error.message : String(error);
