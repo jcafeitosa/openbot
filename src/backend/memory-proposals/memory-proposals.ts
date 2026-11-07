@@ -21,11 +21,11 @@ import {
 import type { MessagingMemoryStore } from "../messaging/messaging-memory-store";
 import type { OpenBotDatabase } from "../openbot-database";
 
-export const MEMORY_PROPOSAL_SCOPES = ["channel", "messaging"] as const;
+const MEMORY_PROPOSAL_SCOPES = ["channel", "messaging"] as const;
 export type MemoryProposalScope = (typeof MEMORY_PROPOSAL_SCOPES)[number];
 
-export const MEMORY_PROPOSAL_STATUSES = ["pending", "approved", "rejected"] as const;
-export type MemoryProposalStatus = (typeof MEMORY_PROPOSAL_STATUSES)[number];
+const MEMORY_PROPOSAL_STATUSES = ["pending", "approved", "rejected"] as const;
+type MemoryProposalStatus = (typeof MEMORY_PROPOSAL_STATUSES)[number];
 
 /**
  * Who decides a proposal, as proof rather than a name. Only `mintPersonDecision` makes one, and the store

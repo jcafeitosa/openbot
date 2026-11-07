@@ -404,6 +404,8 @@ async function runCase(
   const store = new AgentStore(database.userDataPath, home, database);
   const mailbox = new MailboxStore(database.userDataPath, store.sharedRoot, store.database);
   const agents = new AgentService({
+    // This check counts foreground turns and prompts. The daily memory consolidation would add one more.
+    memoryReviewInterval: () => 0,
     store,
     mailbox,
     browser,

@@ -124,7 +124,7 @@ export const TOOL_FAILURE_CODES = [
   "timeout",
   "internal",
 ] as const;
-export type ToolFailureCode = (typeof TOOL_FAILURE_CODES)[number];
+type ToolFailureCode = (typeof TOOL_FAILURE_CODES)[number];
 
 export interface ToolFailureDetail {
   code: ToolFailureCode;

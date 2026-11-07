@@ -16,8 +16,8 @@ import {
 } from "../database/database-rows";
 import type { OpenBotDatabase } from "../openbot-database";
 
-export const AGENT_GOAL_STATUSES = ["open", "paused", "done", "exhausted", "failed"] as const;
-export type AgentGoalStatus = (typeof AGENT_GOAL_STATUSES)[number];
+const AGENT_GOAL_STATUSES = ["open", "paused", "done", "exhausted", "failed"] as const;
+type AgentGoalStatus = (typeof AGENT_GOAL_STATUSES)[number];
 
 export interface AgentGoal {
   id: string;

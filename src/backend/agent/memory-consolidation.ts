@@ -27,7 +27,7 @@ export const CONSOLIDATION_PROMPT_MARKER = "You consolidate the long-term memory
 const MEMORY_CONSOLIDATION_STATUSES = ["running", "done", "failed", "undone"] as const;
 const logger = createOpenBotLogger("memory-consolidation");
 
-export type MemoryConsolidationStatus = (typeof MEMORY_CONSOLIDATION_STATUSES)[number];
+type MemoryConsolidationStatus = (typeof MEMORY_CONSOLIDATION_STATUSES)[number];
 
 /** One memory change that a consolidation applied, with what an undo needs to reverse it. */
 export type AppliedMemoryChange =

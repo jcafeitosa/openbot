@@ -589,7 +589,7 @@ export function redactedBase(base: MemoryReviewBase, redact: (text: string) => s
 }
 
 /** The local calendar day of `date`, as `YYYY-MM-DD`. */
-export function localDay(date: Date): string {
+function localDay(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;

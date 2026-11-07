@@ -31,7 +31,7 @@ export const AGENT_WAIT_MAX_TTL_MS = 7 * 24 * 60 * 60 * 1000;
  * Which runs wake a wait, beyond the routine column of the row. A run wakes the wait only when its
  * routine is the one named here. Stored as a JSON object in `predicate_json`.
  */
-export const agentWaitPredicateSchema = z.strictObject({
+const agentWaitPredicateSchema = z.strictObject({
   routineId: z.string().trim().min(1).max(INPUT_LIMITS.identifier).optional(),
 });
 

@@ -208,6 +208,8 @@ const database = new OpenBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
+  // This check counts foreground turns and prompts. The daily memory consolidation would add one more.
+  memoryReviewInterval: () => 0,
   store,
   mailbox,
   browser,

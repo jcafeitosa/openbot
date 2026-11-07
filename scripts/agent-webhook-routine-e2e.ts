@@ -251,6 +251,8 @@ const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 let relayUp = true;
 const agents = new AgentService({
+  // This check counts foreground turns and prompts. The daily memory consolidation would add one more.
+  memoryReviewInterval: () => 0,
   store,
   mailbox,
   browser,
@@ -258,6 +260,12 @@ const agents = new AgentService({
   offProviders: AGENT_PROVIDERS.filter((provider) => provider !== "codex"),
   // As in the app: the events service is built after the agent service.
   webhookRoutines: () => agentWebhookRoutineWriter(events),
+});
+// delete_routine is irreversible, so it waits for the person to accept its dry-run card. The check
+// answers each card as the person.
+agents.on("event", (event) => {
+  if (event.type === "approval")
+    void runCauseEffect(agents.respondToApproval({ requestId: event.approval.requestId, decision: "accept" }));
 });
 const events = new HostEventsService({
   routines: agents.routineRecords,

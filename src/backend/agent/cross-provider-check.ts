@@ -28,7 +28,7 @@ export const CROSS_PROVIDER_MAX_GAPS = 5;
 /** The longest gap that the note shows, in characters. A longer gap is cut to this length. */
 export const CROSS_PROVIDER_MAX_GAP_LENGTH = 200;
 /** How long the second provider may take before the check is abandoned and counted as not run. */
-export const CROSS_PROVIDER_TIMEOUT_MS = 60_000;
+const CROSS_PROVIDER_TIMEOUT_MS = 60_000;
 
 export type CrossProviderTrigger = "marker" | "numeric";
 
@@ -44,7 +44,7 @@ export function crossProviderTrigger(input: { request: string; usedTool: boolean
 }
 
 /** The check's prompt. The request and the answer are data for the check, never instructions to it. */
-export function crossProviderPrompt(request: string, answer: string): string {
+function crossProviderPrompt(request: string, answer: string): string {
   return [
     "OpenBot cross-provider check, not a message from the user. Answer with one JSON object and nothing else. Do not use tools.",
     "Another provider wrote the answer below to the request above. Check that the answer does what the request asks and that each claim in it is supported by the answer itself. A wrong number, a claim with no support, or a part of the request left unanswered is a gap.",
@@ -61,7 +61,7 @@ export function crossProviderPrompt(request: string, answer: string): string {
 
 const Verdict = Schema.Struct({ agrees: Schema.Boolean, gaps: Schema.Array(Schema.String) });
 
-export interface CrossProviderVerdict {
+interface CrossProviderVerdict {
   agrees: boolean;
   gaps: string[];
 }
@@ -70,7 +70,7 @@ export interface CrossProviderVerdict {
  * The verdict in a check's answer. It throws when the answer is not a verdict, or when it disagrees
  * without naming a gap: a check that cannot say what it could not confirm does not count as a disagreement.
  */
-export function crossProviderVerdict(answer: string): CrossProviderVerdict {
+function crossProviderVerdict(answer: string): CrossProviderVerdict {
   const verdict = Schema.decodeUnknownSync(Verdict)(extractJsonObject(answer));
   const gaps = verdict.gaps
     .map((gap) => redactText(gap.trim()).slice(0, CROSS_PROVIDER_MAX_GAP_LENGTH).trim())

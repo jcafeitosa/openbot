@@ -185,14 +185,6 @@ export const readAgentToolSchema = z
   })
   .strict();
 
-export const PROFILE_TOOL_NAMES: ReadonlySet<string> = new Set([
-  "list_models",
-  "read_agent",
-  "create_agent",
-  "update_profile",
-  "update_agents",
-]);
-
 /**
  * Only the user can widen what an agent may do. An agent can restrict itself or a teammate, and a
  * request for the value the agent already has changes nothing.

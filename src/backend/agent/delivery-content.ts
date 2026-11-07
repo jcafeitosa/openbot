@@ -459,7 +459,7 @@ export function combinedPromptInput(
  * The note of a recurring failure: its count, its codes and the change of approach. It holds no user text,
  * no tool argument and no answer, because the ledger keeps none of them.
  */
-export function recurringFailureNote(failure: RecurringFailure): string {
+function recurringFailureNote(failure: RecurringFailure): string {
   return [
     "OpenBot note, not a message from the user.",
     `${failure.count} of your last 20 turns failed with cause ${failure.causeCode} and tool failure ${failure.toolFailureCode}.`,

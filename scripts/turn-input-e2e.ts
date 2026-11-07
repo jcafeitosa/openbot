@@ -187,6 +187,8 @@ const database = new OpenBotDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
+  // This check counts foreground turns and prompts. The daily memory consolidation would add one more.
+  memoryReviewInterval: () => 0,
   store,
   mailbox,
   browser,
@@ -249,12 +251,9 @@ try {
   const threads = agents.messaging;
   const connection = threads.store.ensureConnection("discord", "guild-1", "Test server");
   threads.store.updateConnection(connection.connectionId, { enabled: true });
-  const remember = (text: string, index: number) =>
-    threads.memories.saveFromTool(connection.connectionId, {
-      text,
-      sourceTurnId: `seed-${index}`,
-      commandId: `seed-${index}`,
-    });
+  // A person saves these facts. A fact that an external message saved stays out of every prompt until a
+  // person approves it, so `saveFromTool` would leave the saved facts out of the turn input.
+  const remember = (text: string, _index: number) => threads.memories.createManual(connection.connectionId, text);
   remember("The release train leaves on Thursdays.", 1);
   remember("Questions about billing go to the finance channel.", 2);
   const send = async (text: string, messageId: string) => {

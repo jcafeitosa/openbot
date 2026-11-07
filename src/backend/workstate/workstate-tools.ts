@@ -19,8 +19,8 @@ import {
 import { WORKING_MEMORY_BODY_LIMIT, WORKING_MEMORY_SLOTS, WorkingMemoryStore } from "./working-memory-store";
 import { WorkstateTextRefused } from "./workstate-text";
 
-export const WORKING_MEMORY_TOOL = "set_working_memory";
-export const PREFERENCE_TOOL = "set_preference";
+const WORKING_MEMORY_TOOL = "set_working_memory";
+const PREFERENCE_TOOL = "set_preference";
 
 export const setWorkingMemoryToolSchema = z.strictObject({
   slot: z.enum(WORKING_MEMORY_SLOTS).describe("goal, facts, open_questions or next_step."),
